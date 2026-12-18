@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recallo — Manual de Usuario / User Guide</title>
+  <style>
+    :root {
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--slate-900);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--indigo);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .print-btn {
+      border: 0;
+      background: var(--indigo);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--indigo-dark); }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-500);
+    }
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sidebar a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .sidebar a:hover {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    main {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    section {
+      padding-top: 8px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 32px;
+    }
+    section:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    h1 { margin: 0 0 8px; font-size: 30px; color: #1e1b4b; line-height: 1.2; }
+    h2 { margin: 0 0 14px; font-size: 22px; color: #1e1b4b; }
+    h3 { margin: 22px 0 8px; font-size: 16px; color: var(--slate-900); }
+    p { margin: 0 0 12px; color: var(--slate-700); font-size: 15px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; color: var(--slate-700); font-size: 15px; }
+    li { margin-bottom: 7px; }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-free { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-pro { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+
+    .callout {
+      background: var(--indigo-soft);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: #1e1b4b;
+    }
+    .callout-tip {
+      background: var(--emerald-soft);
+      border-left-color: var(--emerald);
+      color: #064e3b;
+    }
+    .callout-warn {
+      background: var(--amber-soft);
+      border-left-color: #d97706;
+      color: #78350f;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    th {
+      background: var(--slate-50);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #312e81;
+    }
+    .shot {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .shot img {
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--slate-200);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: block;
+      margin: 0 auto;
+    }
+    .shot-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 28px 20px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: var(--slate-50);
+      color: var(--slate-500);
+      font-size: 13px;
+    }
+    .shot figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+    .step-card {
+      border: 1px solid var(--slate-200);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 12px 0;
+      background: #fcfdff;
+    }
+    .step-card h3 { margin-top: 0; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      main { padding: 24px 20px; }
+    }
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      .layout { display: block; padding: 0; }
+      main { border: 0; box-shadow: none; padding: 0; }
+      section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="images/logo.png" alt="Recallo logo" onerror="this.style.display='none'" />
+        <span>Recallo — <span id="top-title">Manual de Usuario</span></span>
+      </a>
+      <div class="topbar-actions">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <button type="button" class="print-btn" id="btn-print" onclick="window.print()">Guardar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ESPAÑOL ==================== -->
+  <div id="content-es" class="lang-block active">
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>Contenido</h3>
+        <nav>
+          <a href="#es-bienvenida">1. Qué es Recallo y Planes</a>
+          <a href="#es-instalar">2. Instalar y anclar en Chrome</a>
+          <a href="#es-fuentes">3. Elegir y combinar fuentes</a>
+          <a href="#es-modos">4. Los 3 Modos de IA</a>
+          <a href="#es-apikeys">5. Configurar código (API Key)</a>
+          <a href="#es-material">6. Tarjetas, Quiz y Resumen</a>
+          <a href="#es-exportar">7. Exportar e Historial</a>
+          <a href="#es-pro">8. Activar o restaurar Pro</a>
+          <a href="#es-faq">9. Preguntas frecuentes</a>
+        </nav>
+      </aside>
+
+      <main>
+        <section id="es-bienvenida">
+          <h1>Manual de Usuario de Recallo</h1>
+          <p><strong>Recallo</strong> convierte cualquier artículo web, video de YouTube, documento PDF o texto pegado en <strong>Tarjetas de estudio</strong>, <strong>Cuestionarios (Quiz)</strong> y <strong>Resúmenes con glosario</strong>, directamente en el panel lateral de Google Chrome.</p>
+          <div class="callout callout-tip">
+            <strong>Privacidad primero:</strong> Recallo no tiene servidores propios para guardar tus apuntes ni tus códigos. Todo tu historial vive en tu navegador.
+          </div>
+
+          <h3>Comparativa: Plan Gratis vs. Recallo Pro</h3>
+          <p>Puedes usar Recallo gratis todos los días. Si necesitas estudiar sin límites, <strong>Recallo Pro</strong> es un <strong>pago único de $6.99 USD</strong> (sin mensualidades ni renovaciones).</p>
+          <table>
+            <thead>
+              <tr><th>Función</th><th>Plan Gratis</th><th>Recallo Pro ($6.99 pago único)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Generaciones al día</td><td>5 por día</td><td><strong>Ilimitadas</strong></td></tr>
+              <tr><td>Tarjetas y preguntas por mazo</td><td>Hasta 10 por mazo</td><td><strong>Sin límite</strong></td></tr>
+              <tr><td>Botón "Generar más sin repetir"</td><td>No incluido</td><td><strong>Incluido</strong></td></tr>
+              <tr><td>Fuentes combinadas en la lista</td><td>Hasta 3 fuentes</td><td><strong>Ilimitadas</strong></td></tr>
+              <tr><td>Tamaño de archivos PDF</td><td>Hasta 20 páginas / 5 MB</td><td><strong>Ilimitado</strong></td></tr>
+              <tr><td>Duración de videos de YouTube</td><td>Hasta 30 minutos</td><td><strong>Ilimitada</strong></td></tr>
+              <tr><td>Estilos de estudio</td><td>Solo General</td><td><strong>General, Medicina, Derecho y Examen difícil</strong></td></tr>
+              <tr><td>Resumen Amplio (profundo)</td><td>Resumen Estándar</td><td><strong>Estándar + Amplio</strong></td></tr>
+              <tr><td>Exportar (PDF, Anki, Notion/MD, CSV)</td><td>Solo copiar texto</td><td><strong>Exportación completa en 1 clic</strong></td></tr>
+              <tr><td>Historial guardado</td><td>Últimos 3 mazos</td><td><strong>Historial ilimitado</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="es-instalar">
+          <h2>2. Instalar y anclar Recallo en Chrome</h2>
+          <ol>
+            <li>Instala <strong>Recallo</strong> desde la Chrome Web Store haciendo clic en <strong>Añadir a Chrome</strong>.</li>
+            <li>Haz clic en el icono de la <strong>pieza de rompecabezas</strong> (arriba a la derecha de Chrome).</li>
+            <li>Busca <strong>Recallo</strong> y pulsa el icono de la <strong>chincheta (Fijar)</strong> para dejarlo siempre visible.</li>
+            <li>Haz clic en el icono de Recallo en cualquier página para abrir el panel lateral.</li>
+          </ol>
+          <figure class="shot">
+            <img src="images/01-anclar-chrome.png" alt="Cómo anclar Recallo en Chrome" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/01-anclar-chrome.png</code> (icono fijado en la barra de Chrome).</div>
+            <figcaption>Fija el icono de Recallo en tu barra para abrir el panel lateral con un clic.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-fuentes">
+          <h2>3. Elegir y combinar tus fuentes de estudio</h2>
+          <p>Al abrir Recallo, la extensión detecta automáticamente lo que estás viendo en tu pestaña actual:</p>
+          <ul>
+            <li><strong>Artículo web:</strong> extrae solo el texto útil e ignora anuncios o menús.</li>
+            <li><strong>Video de YouTube:</strong> lee los subtítulos del video y guarda las marcas de tiempo.</li>
+            <li><strong>Documento PDF:</strong> puedes abrir un PDF en Chrome o pulsar <strong>Elegir archivo PDF</strong> desde tu computadora. <span class="badge badge-free">Gratis: ≤ 5 MB / 20 págs</span> <span class="badge badge-pro">Pro: ilimitado</span></li>
+            <li><strong>Texto pegado:</strong> pega tus propios apuntes o transcripciones directamente.</li>
+          </ul>
+          <p>Si cambias de pestaña y quieres actualizar la lectura, pulsa el botón de <strong>Recargar (↻)</strong> junto al título.</p>
+
+          <h3>Bandeja multifuente (estudia varios materiales juntos)</h3>
+          <p>Pulsa <strong>+ Agregar a la lista</strong> para ir guardando varios artículos, PDFs o videos en tu bandeja. Al pulsar <strong>Crear material</strong>, Recallo combina todas esas fuentes en un solo mazo conservando de dónde salió cada dato. <span class="badge badge-free">Gratis: máx. 3 fuentes</span> <span class="badge badge-pro">Pro: ilimitadas</span></p>
+          <figure class="shot">
+            <img src="images/02-pantalla-principal.png" alt="Pantalla principal de Recallo y bandeja multifuente" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/02-pantalla-principal.png</code> (Side Panel con fuente detectada, lista recolectada y botones).</div>
+            <figcaption>Pantalla principal: barra superior (FREE/PRO, ES|EN, Historial, Ajustes, Manual), fuentes y controles.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-modos">
+          <h2>4. Los 3 Modos de Inteligencia Artificial</h2>
+          <p>Tú eliges cómo quieres que Recallo genere tu material. Puedes cambiar de modo cuando quieras:</p>
+          <div class="step-card">
+            <h3>A. En mi equipo (Gratis · 100% privado)</h3>
+            <p>Usa la IA integrada en tu propio Google Chrome (Gemini Nano). Tus textos nunca salen de tu computadora y funciona sin internet. Solo requiere una versión reciente de Chrome compatible.</p>
+          </div>
+          <div class="step-card">
+            <h3>B. Modo Rápido (Sin configurar claves)</h3>
+            <p>Ideal si ya usas <strong>ChatGPT, Gemini o Claude</strong> en la web:</p>
+            <ol>
+              <li>Pulsa <strong>Crear material</strong> en Recallo.</li>
+              <li>Elige tu chat favorito: Recallo copia automáticamente las instrucciones y abre el chat. <em>(Si el documento es muy largo, usa el botón <strong>Descargar prompt (.txt)</strong> y arrastra ese archivo al chat).</em></li>
+              <li>Pega en tu chat, copia la respuesta que te dé y pégala de vuelta en el paso 2 de Recallo (o sube el archivo <code>.txt</code>/<code>.json</code>).</li>
+              <li>Pulsa <strong>Convertir en material</strong> y listo.</li>
+            </ol>
+          </div>
+          <div class="step-card">
+            <h3>C. Modo Automático (1 clic con tu código de conexión)</h3>
+            <p>Genera tarjetas, quizzes y resúmenes en segundos directamente dentro del panel lateral sin cambiar de pestaña. Solo necesitas pegar tu código de conexión una sola vez (ver sección 5).</p>
+          </div>
+          <figure class="shot">
+            <img src="images/03-modo-rapido.png" alt="Flujo del Modo Rápido en 2 pasos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/03-modo-rapido.png</code> (pantalla de Modo Rápido con paso 1 y paso 2).</div>
+            <figcaption>En Modo Rápido solo eliges tu chat, pegas la respuesta y Recallo arma el material interactivo.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-apikeys">
+          <h2>5. Cómo configurar tu Código de Conexión (API Key) paso a paso</h2>
+          <p>Para usar el <strong>Modo Automático</strong> (generación en 1 clic), necesitas un "código de conexión" (también llamado API Key). <strong>No necesitas saber programar</strong>: solo es una clave personal que conecta Recallo directo con tu proveedor.</p>
+          <div class="callout">
+            <strong>¿Cuál me conviene?</strong> Si no quieres pagar nada extra, elige <strong>Google Gemini</strong>: tiene un nivel gratuito generoso y <strong>no pide tarjeta de crédito</strong>.
+          </div>
+
+          <h3>Opción 1: Google Gemini (Recomendada · Gratis sin tarjeta)</h3>
+          <ol>
+            <li>Entra a <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">aistudio.google.com/app/apikey</a> e inicia sesión con tu cuenta de Google.</li>
+            <li>Pulsa el botón <strong>Create API key</strong> (Crear clave de API).</li>
+            <li>Copia el texto largo que empieza con <code>AIza...</code>.</li>
+          </ol>
+
+          <h3>Opción 2: OpenAI (ChatGPT API)</h3>
+          <ol>
+            <li>Entra a <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">platform.openai.com/api-keys</a> e inicia sesión.</li>
+            <li>Pulsa <strong>+ Create new secret key</strong> y copia el código que empieza con <code>sk-...</code>.</li>
+            <li><em>Nota importante:</em> OpenAI requiere saldo en tu cuenta de plataforma (es independiente de una suscripción de ChatGPT Plus).</li>
+          </ol>
+
+          <h3>Opción 3: Anthropic Claude</h3>
+          <ol>
+            <li>Entra a <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">console.anthropic.com/settings/keys</a>.</li>
+            <li>Pulsa <strong>Create Key</strong> y copia el código. Requiere saldo activo en tu cuenta de Anthropic.</li>
+          </ol>
+
+          <h3>Opción 4: Ollama (100% en tu computadora, sin costo)</h3>
+          <ol>
+            <li>Descarga e instala Ollama desde <a href="https://ollama.com/download" target="_blank" rel="noreferrer">ollama.com/download</a>.</li>
+            <li>Asegúrate de iniciarlo permitiendo peticiones locales (variable <code>OLLAMA_ORIGINS="*"</code>) y en Ajustes de Recallo elige <strong>Ollama</strong> con la URL <code>http://localhost:11434</code>.</li>
+          </ol>
+
+          <h3>Cómo guardarlo en Recallo</h3>
+          <ol>
+            <li>En la barra superior de Recallo, haz clic en el icono de <strong>Ajustes (engrane ⚙)</strong>.</li>
+            <li>Selecciona tu proveedor (por ejemplo, <strong>Gemini</strong>).</li>
+            <li>Pega tu código en el cuadro de texto. Puedes pulsar el icono del <strong>ojito</strong> para comprobar que se pegó completo sin espacios extra.</li>
+            <li>Marca la casilla de aviso de privacidad y pulsa <strong>Probar y guardar</strong>.</li>
+            <li>Si aparece el mensaje verde <strong>"Conexión verificada y guardada"</strong>, ¡ya puedes usar el Modo Automático!</li>
+          </ol>
+          <figure class="shot">
+            <img src="images/04-ajustes-apikey.png" alt="Configuración del código de conexión en Ajustes de Recallo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/04-ajustes-apikey.png</code> (pantalla de Ajustes con selector de proveedor, campo con ojito y botón Probar y guardar).</div>
+            <figcaption>Pantalla de Ajustes: pega tu código, revísalo con el icono del ojito y pulsa Probar y guardar.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-material">
+          <h2>6. Cómo usar Tarjetas, Quiz, Resumen y Estilos</h2>
+
+          <h3>Estilos de estudio</h3>
+          <ul>
+            <li><strong>General</strong> <span class="badge badge-free">Gratis</span>: ideal para cualquier tema escolar, universitario o laboral.</li>
+            <li><strong>Medicina, Derecho y Examen difícil</strong> <span class="badge badge-pro">Pro</span>: enfocan las preguntas en casos clínicos, artículos/normas o reactivos de alta dificultad.</li>
+          </ul>
+
+          <h3>Tarjetas de estudio (Flashcards)</h3>
+          <ul>
+            <li>Haz clic en la tarjeta (o pulsa la <strong>Barra espaciadora</strong>) para voltearla y ver la respuesta. Usa las flechas <strong>← / →</strong> para avanzar.</li>
+            <li>Marca cada tarjeta como <strong>Aún no</strong> o <strong>Dominado</strong>, o pulsa el icono de <strong>lápiz</strong> para editar el texto a tu gusto.</li>
+            <li>En Plan Gratis se generan hasta <strong>10 tarjetas</strong>. En <span class="badge badge-pro">Pro</span> no hay límite y al llegar a la última tarjeta aparece el botón <strong>Generar más tarjetas</strong> para sacar conceptos nuevos sin repetir.</li>
+          </ul>
+
+          <h3>Cuestionario interactivo (Quiz)</h3>
+          <ul>
+            <li>Responde preguntas de opción múltiple con retroalimentación inmediata y explicación de por qué cada respuesta es correcta.</li>
+            <li>Al terminar verás tu puntuación y, en <span class="badge badge-pro">Pro</span>, el botón <strong>Generar más preguntas</strong> sin repetir.</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/05-tarjetas-quiz.png" alt="Visor de Tarjetas y Quiz en Recallo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/05-tarjetas-quiz.png</code> (vista de una Tarjeta o una pregunta de Quiz contestada).</div>
+            <figcaption>Repasa con tarjetas interactivas o evalúate con quizzes y explicaciones al instante.</figcaption>
+          </figure>
+
+          <h3>Resumen, Glosario y "Pon a prueba tu comprensión"</h3>
+          <ul>
+            <li>Muestra los <strong>Puntos clave</strong> del tema y un <strong>Glosario</strong> con las definiciones importantes.</li>
+            <li><strong>Estándar vs. Amplio:</strong> cambia entre el resumen estándar <span class="badge badge-free">Gratis</span> y el <strong>Resumen Amplio</strong> más detallado <span class="badge badge-pro">Pro</span>.</li>
+            <li><strong>Pon a prueba tu comprensión:</strong> escribe con tus propias palabras lo que entendiste del tema o de un concepto del glosario y pulsa <strong>Evaluar mi explicación</strong>. La IA te dirá qué explicaste bien, qué conceptos te faltaron y te hará una pregunta de seguimiento para reforzarlo.</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/06-resumen-comprension.png" alt="Resumen y Pon a prueba tu comprensión" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/06-resumen-comprension.png</code> (vista de Resumen con switch Estándar/Amplio y Pon a prueba tu comprensión).</div>
+            <figcaption>Resumen con puntos clave, glosario y evaluación de tu explicación con tus propias palabras.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-exportar">
+          <h2>7. Exportar tus materiales e Historial</h2>
+          <p>Debajo de cualquier mazo generado encontrarás el menú de exportación <span class="badge badge-pro">Pro</span>:</p>
+          <ul>
+            <li><strong>PDF:</strong> abre una vista limpia con el logo de Recallo y formato especial según el material (tarjetas en 2 columnas, examen imprimible + hoja de respuestas aparte, o guía de resumen). Solo pulsa <strong>Guardar como PDF / Imprimir</strong> arriba.</li>
+            <li><strong>Anki (.apkg):</strong> descarga un archivo listo para la app de Anki. Para abrirlo: abre Anki en tu computadora → menú <strong>Archivo → Importar</strong> → elige el archivo <code>.apkg</code>.</li>
+            <li><strong>Notion / MD (.md):</strong> archivo Markdown listo para pegar o importar en Notion u Obsidian.</li>
+            <li><strong>CSV (.csv):</strong> tabla lista para abrir en Excel o Google Sheets.</li>
+          </ul>
+          <p><strong>Historial:</strong> pulsa el icono de reloj en la barra superior para volver a abrir mazos anteriores sin volver a generarlos. <span class="badge badge-free">Gratis: últimos 3</span> <span class="badge badge-pro">Pro: ilimitado</span></p>
+          <figure class="shot">
+            <img src="images/07-exportar-pdf.png" alt="Menú de exportación y vista previa en PDF" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Captura pendiente:</strong> guarda <code>images/07-exportar-pdf.png</code> (vista previa de PDF con el logo de Recallo y los botones de exportación).</div>
+            <figcaption>Exporta en 1 clic a PDF con formato de estudio, Anki (.apkg), Notion/Markdown o CSV.</figcaption>
+          </figure>
+        </section>
+
+        <section id="es-pro">
+          <h2>8. Cómo activar o restaurar Recallo Pro</h2>
+          <ol>
+            <li>Haz clic en la etiqueta <strong>FREE</strong> arriba a la izquierda (o en cualquier función marcada con candado).</li>
+            <li>Pulsa <strong>Obtener Pro</strong>: se abrirá la ventana segura de pago con <strong>Stripe / ExtensionPay</strong> ($6.99 USD pago único).</li>
+            <li>Al completar el pago, tu extensión cambiará automáticamente a <strong>PRO</strong>.</li>
+            <li><strong>¿Cambiaste de computadora o reinstalaste Chrome?</strong> Abre el mismo cuadro y pulsa <strong>Ya compré Pro / Restaurar compra</strong>; introduce el correo con el que pagaste y tu licencia se reactiva sin volver a pagar.</li>
+          </ol>
+        </section>
+
+        <section id="es-faq">
+          <h2>9. Preguntas frecuentes y soporte</h2>
+          <ul>
+            <li><strong>"Este video no tiene subtítulos":</strong> YouTube solo permite extraer texto de videos con subtítulos (manuales o automáticos). Si el video no tiene, puedes pegar la transcripción manualmente.</li>
+            <li><strong>"Este PDF está formado por imágenes":</strong> significa que el PDF es un documento escaneado (foto) sin capa de texto seleccionable.</li>
+            <li><strong>"Ese código no funcionó":</strong> verifica en Ajustes con el botón del ojito que no haya espacios al inicio/final y que elegiste el proveedor correcto (por ejemplo, una clave de Gemini no funciona si está seleccionado OpenAI).</li>
+            <li><strong>¿Cómo borro mis datos y claves?</strong> En <strong>Ajustes → Borrar todos mis datos</strong> puedes eliminar tu clave y reiniciar todo en 1 clic.</li>
+          </ul>
+          <p><strong>¿Necesitas ayuda?</strong> Escríbenos a <a href="mailto:israelgo87@gmail.com">israelgo87@gmail.com</a> y te respondemos a la brevedad.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== ENGLISH ==================== -->
+  <div id="content-en" class="lang-block">
+    <div class="layout">
+      <aside class="sidebar">
+        <h3>Contents</h3>
+        <nav>
+          <a href="#en-welcome">1. Overview &amp; Plans</a>
+          <a href="#en-install">2. Install &amp; Pin in Chrome</a>
+          <a href="#en-sources">3. Sources &amp; Multi-Source</a>
+          <a href="#en-modes">4. The 3 AI Modes</a>
+          <a href="#en-apikeys">5. Set Up Connection Code</a>
+          <a href="#en-study">6. Cards, Quiz &amp; Summary</a>
+          <a href="#en-export">7. Export &amp; History</a>
+          <a href="#en-pro">8. Upgrade or Restore Pro</a>
+          <a href="#en-faq">9. FAQ &amp; Support</a>
+        </nav>
+      </aside>
+
+      <main>
+        <section id="en-welcome">
+          <h1>Recallo User Guide</h1>
+          <p><strong>Recallo</strong> turns any web article, YouTube video, PDF document, or pasted text into <strong>Flashcards</strong>, <strong>Practice Quizzes</strong>, and <strong>Structured Summaries with Glossaries</strong> right inside Chrome's side panel.</p>
+          <div class="callout callout-tip">
+            <strong>Privacy first:</strong> Recallo has no backend servers storing your notes or API keys. Your history and settings stay locally in your browser.
+          </div>
+
+          <h3>Free Plan vs. Recallo Pro</h3>
+          <p>You can use Recallo for free every day. When you need unlimited study power, <strong>Recallo Pro</strong> is a <strong>one-time $6.99 USD payment</strong> — no monthly subscriptions.</p>
+          <table>
+            <thead>
+              <tr><th>Feature</th><th>Free Plan</th><th>Recallo Pro ($6.99 one-time)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Daily generations</td><td>5 per day</td><td><strong>Unlimited</strong></td></tr>
+              <tr><td>Cards / questions per deck</td><td>Up to 10</td><td><strong>Unlimited</strong></td></tr>
+              <tr><td>"Generate more without repeats"</td><td>Not included</td><td><strong>Included</strong></td></tr>
+              <tr><td>Combined sources in tray</td><td>Up to 3 sources</td><td><strong>Unlimited</strong></td></tr>
+              <tr><td>PDF file size &amp; length</td><td>Up to 20 pages / 5 MB</td><td><strong>Unlimited</strong></td></tr>
+              <tr><td>YouTube video duration</td><td>Up to 30 minutes</td><td><strong>Unlimited</strong></td></tr>
+              <tr><td>Study styles</td><td>General only</td><td><strong>General, Medicine, Law &amp; Hard exam</strong></td></tr>
+              <tr><td>In-depth (Expanded) Summary</td><td>Standard summary</td><td><strong>Standard + Expanded</strong></td></tr>
+              <tr><td>File exports (PDF, Anki, MD, CSV)</td><td>Copy text only</td><td><strong>1-click export to all formats</strong></td></tr>
+              <tr><td>Saved deck history</td><td>Last 3 decks</td><td><strong>Unlimited history</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="en-install">
+          <h2>2. Install &amp; Pin Recallo in Chrome</h2>
+          <ol>
+            <li>Install <strong>Recallo</strong> from the Chrome Web Store by clicking <strong>Add to Chrome</strong>.</li>
+            <li>Click the <strong>puzzle-piece icon</strong> in the top-right corner of Chrome.</li>
+            <li>Click the <strong>Pin icon</strong> next to <strong>Recallo</strong> so it stays visible on your toolbar.</li>
+            <li>Click the Recallo icon on any page to open the side panel.</li>
+          </ol>
+          <figure class="shot">
+            <img src="images/01-anclar-chrome.png" alt="Pinning Recallo in Chrome" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/01-anclar-chrome.png</code>.</div>
+            <figcaption>Pin Recallo to your Chrome toolbar for 1-click access.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-sources">
+          <h2>3. Choosing &amp; Combining Study Sources</h2>
+          <p>When you open Recallo, it automatically detects your current tab:</p>
+          <ul>
+            <li><strong>Web article:</strong> extracts clean reading content without menus or ads.</li>
+            <li><strong>YouTube video:</strong> reads video captions and keeps timestamps.</li>
+            <li><strong>PDF document:</strong> reads open PDF tabs or files uploaded via <strong>Choose PDF file</strong>. <span class="badge badge-free">Free: ≤ 5 MB / 20 pages</span> <span class="badge badge-pro">Pro: unlimited</span></li>
+            <li><strong>Pasted text:</strong> paste notes or transcripts directly.</li>
+          </ul>
+          <p>Use the <strong>Refresh (↻)</strong> button anytime to re-detect your current tab, or click <strong>+ Add to list</strong> to combine multiple articles, PDFs, and videos into one deck. <span class="badge badge-free">Free: max 3</span> <span class="badge badge-pro">Pro: unlimited</span></p>
+          <figure class="shot">
+            <img src="images/02-pantalla-principal.png" alt="Recallo main screen" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/02-pantalla-principal.png</code>.</div>
+            <figcaption>Main screen with detected source, multi-source tray, goal picker, and AI modes.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-modes">
+          <h2>4. The 3 AI Modes</h2>
+          <div class="step-card">
+            <h3>A. On my device (Free · 100% private)</h3>
+            <p>Runs locally using Chrome's built-in AI (Gemini Nano). Your text never leaves your computer and works offline on supported Chrome devices.</p>
+          </div>
+          <div class="step-card">
+            <h3>B. Quick Mode (No API key needed)</h3>
+            <p>Use your existing <strong>ChatGPT, Gemini, or Claude</strong> web chat: click <strong>Create material</strong>, choose your chat (Recallo copies the prompt automatically — or lets you download <code>.txt</code> for long texts), paste the reply back into step 2, and click <strong>Turn into study material</strong>.</p>
+          </div>
+          <div class="step-card">
+            <h3>C. Automatic Mode (1-click with your connection code)</h3>
+            <p>Generates flashcards, quizzes, and summaries directly inside the side panel in seconds using your own API key (see section 5).</p>
+          </div>
+          <figure class="shot">
+            <img src="images/03-modo-rapido.png" alt="Quick Mode 2-step flow" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/03-modo-rapido.png</code>.</div>
+            <figcaption>Quick Mode lets you use your favorite AI chat in two clicks.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-apikeys">
+          <h2>5. How to Set Up Your Connection Code (API Key)</h2>
+          <p>No coding skills required — a connection code (API key) is just a personal key that lets Recallo talk directly to your AI provider.</p>
+          <div class="callout">
+            <strong>Best free option:</strong> Choose <strong>Google Gemini</strong> — it offers a generous free tier with <strong>no credit card required</strong>.
+          </div>
+          <ul>
+            <li><strong>Google Gemini (Free tier):</strong> Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">aistudio.google.com/app/apikey</a> → click <strong>Create API key</strong> → copy the key starting with <code>AIza...</code>.</li>
+            <li><strong>OpenAI:</strong> Go to <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer">platform.openai.com/api-keys</a> → create a secret key (requires API billing credit, separate from ChatGPT Plus).</li>
+            <li><strong>Anthropic Claude:</strong> Go to <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer">console.anthropic.com/settings/keys</a> → create a key (requires API credit).</li>
+            <li><strong>Ollama (Local):</strong> Install from <a href="https://ollama.com/download" target="_blank" rel="noreferrer">ollama.com/download</a> and run with <code>OLLAMA_ORIGINS="*"</code>.</li>
+          </ul>
+          <p>Then open <strong>Settings (⚙)</strong> in Recallo, pick your provider, paste your code (use the <strong>eye icon</strong> to check it), accept the privacy notice, and click <strong>Test &amp; save</strong>.</p>
+          <figure class="shot">
+            <img src="images/04-ajustes-apikey.png" alt="Recallo Settings screen" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/04-ajustes-apikey.png</code>.</div>
+            <figcaption>Settings screen: paste your code, verify with the eye icon, and click Test &amp; save.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-study">
+          <h2>6. Flashcards, Quizzes, Summaries &amp; Styles</h2>
+          <ul>
+            <li><strong>Study styles:</strong> General <span class="badge badge-free">Free</span> · Medicine, Law, and Hard exam <span class="badge badge-pro">Pro</span>.</li>
+            <li><strong>Flashcards:</strong> Click or press <strong>Space</strong> to flip, edit any card, and mark as <em>Not yet</em> or <em>Mastered</em>. <span class="badge badge-free">Free: max 10</span> <span class="badge badge-pro">Pro: unlimited + Generate more</span></li>
+            <li><strong>Quizzes:</strong> Multiple-choice questions with instant explanations and score summary. <span class="badge badge-free">Free: max 10</span> <span class="badge badge-pro">Pro: unlimited + Generate more</span></li>
+            <li><strong>Summary &amp; Test Your Understanding:</strong> Key points, glossary, <strong>Standard vs. Expanded</strong> <span class="badge badge-pro">Pro</span>, plus an active-recall prompt where you explain concepts in your own words and AI spots gaps.</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/05-tarjetas-quiz.png" alt="Flashcards and Quiz viewer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/05-tarjetas-quiz.png</code>.</div>
+            <figcaption>Interactive flashcards and quizzes right beside your reading material.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="images/06-resumen-comprension.png" alt="Summary and comprehension check" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/06-resumen-comprension.png</code>.</div>
+            <figcaption>Summaries with glossary and "Test your understanding" feedback.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-export">
+          <h2>7. Exporting &amp; Saved History</h2>
+          <p>All 1-click file exports are included in <span class="badge badge-pro">Pro</span>:</p>
+          <ul>
+            <li><strong>PDF:</strong> Opens a print-ready study sheet with the Recallo header (2-column cards, printable exam + separate answer key, or summary guide).</li>
+            <li><strong>Anki (.apkg):</strong> Ready for Anki desktop/mobile (in Anki, go to <strong>File → Import</strong> and pick the downloaded <code>.apkg</code>).</li>
+            <li><strong>Notion / MD (.md) &amp; CSV (.csv):</strong> Clean exports for Notion, Obsidian, Excel, or Google Sheets.</li>
+          </ul>
+          <figure class="shot">
+            <img src="images/07-exportar-pdf.png" alt="PDF export preview" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="shot-fallback"><strong>Screenshot slot:</strong> add <code>images/07-exportar-pdf.png</code>.</div>
+            <figcaption>1-click export to formatted PDF, Anki, Notion/Markdown, and CSV.</figcaption>
+          </figure>
+        </section>
+
+        <section id="en-pro">
+          <h2>8. Upgrading or Restoring Recallo Pro</h2>
+          <ol>
+            <li>Click the <strong>FREE</strong> badge in the top bar (or any locked Pro option) and click <strong>Get Pro</strong>.</li>
+            <li>Complete the secure one-time payment ($6.99 USD) via <strong>Stripe / ExtensionPay</strong>.</li>
+            <li><strong>New computer or reinstalled Chrome?</strong> Click <strong>Already bought Pro / Restore purchase</strong> and enter the email used at checkout.</li>
+          </ol>
+        </section>
+
+        <section id="en-faq">
+          <h2>9. FAQ &amp; Support</h2>
+          <ul>
+            <li><strong>"This video has no captions":</strong> Only YouTube videos with captions can be extracted automatically; otherwise paste the transcript manually.</li>
+            <li><strong>"Scanned PDF":</strong> Image-only PDFs have no selectable text layer.</li>
+            <li><strong>Need help?</strong> Contact us at <a href="mailto:israelgo87@gmail.com">israelgo87@gmail.com</a>.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isEn = lang === 'en';
+      document.getElementById('content-es').classList.toggle('active', !isEn);
+      document.getElementById('content-en').classList.toggle('active', isEn);
+      document.getElementById('btn-es').classList.toggle('active', !isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+      document.getElementById('top-title').textContent = isEn ? 'User Guide' : 'Manual de Usuario';
+      document.getElementById('btn-print').textContent = isEn ? 'Save PDF' : 'Guardar PDF';
+      document.documentElement.lang = isEn ? 'en' : 'es';
+    }
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('lang') === 'en') setLang('en');
+  </script>
+</body>
+</html>

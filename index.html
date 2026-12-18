@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Recallo</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.65;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; color: #1e1b4b; }
+    .meta { color: #64748b; font-size: 14px; margin-bottom: 28px; }
+    h2 { margin-top: 28px; font-size: 18px; color: #312e81; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 13px; }
+    a { color: #4f46e5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy — Recallo</h1>
+    <p class="meta"><strong>Last updated:</strong> December 2026</p>
+
+    <p>
+      Recallo ("the Extension") is a Google Chrome browser extension designed to help users create flashcards,
+      practice quizzes, and structured summaries from web articles, YouTube videos, PDF documents, and pasted text.
+    </p>
+
+    <h2>1. Local-First Architecture (No Developer Servers)</h2>
+    <p>
+      Recallo does not operate any backend servers to store your study materials, browsing history, or API keys.
+      All generated decks, study progress, preferences, and API keys are stored locally in your browser
+      (<code>chrome.storage.local</code> and <code>IndexedDB</code>).
+    </p>
+
+    <h2>2. Data Sent to Third Parties (Only When You Trigger It)</h2>
+    <ul>
+      <li><strong>On-Device Mode (Chrome Prompt API / Gemini Nano) &amp; Local Ollama:</strong> Your text stays 100% on your device and is never sent to external servers.</li>
+      <li><strong>Quick Mode:</strong> Recallo copies your prepared study prompt to your clipboard so you can paste it into your chosen AI chat (ChatGPT, Gemini, or Claude). Recallo does not automatically transmit data to those websites.</li>
+      <li><strong>Automatic Mode (BYOK — Bring Your Own Key):</strong> When you configure your own API key (Google Gemini, OpenAI, or Anthropic Claude) and click "Create material", the extracted text from the source you selected is sent directly from your browser to that provider's official API. Your API key is stored locally in Chrome's trusted extension storage and is never shared with us. Please review your chosen AI provider's privacy policy (note that free tiers such as Google Gemini's free tier may use prompts to improve their services).</li>
+    </ul>
+
+    <h2>3. Payments and Licensing (Recallo Pro)</h2>
+    <p>
+      Pro upgrades are processed by <strong>ExtensionPay</strong> and <strong>Stripe</strong>. When you purchase or
+      restore Recallo Pro, ExtensionPay and Stripe process your email address and payment information to verify your
+      license status. Recallo never has access to your credit card details, and your study notes or API keys are
+      never sent to ExtensionPay or Stripe.
+    </p>
+
+    <h2>4. Permissions Usage</h2>
+    <p>
+      Recallo only accesses the active tab, page content, or YouTube captions when you explicitly open the extension
+      and trigger content extraction or add a source to your study list.
+    </p>
+
+    <h2>5. Data Deletion</h2>
+    <p>
+      You can delete all locally stored settings, API keys, and saved decks at any time from Recallo's
+      <strong>Options</strong> page ("Clear data") or by uninstalling the extension.
+    </p>
+
+    <h2>6. Contact</h2>
+    <p>
+      If you have any questions about this Privacy Policy, contact us at:
+      <a href="mailto:tu-correo@ejemplo.com">tu-correo@ejemplo.com</a>
+    </p>
+  </main>
+</body>
+</html>
